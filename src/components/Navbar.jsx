@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import styles from './Navbar.module.css';
 
 
 export default function Navbar({cart}) {
@@ -6,10 +7,10 @@ export default function Navbar({cart}) {
         (sum, item) => sum + item.quantity,0
     );
     return (
-        <nav className="navbar">
-            <h1>Odin Shopping Cart</h1>
+        <nav className={styles.navbar}>
+            <h1 className={styles.title}>Odin Shopping Cart</h1>
 
-            <ul>
+            <ul className={styles.links}>
                 <li>
                     <Link to="/">Home</Link>
                 </li>

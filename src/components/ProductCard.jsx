@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import styles from './Product.module.css';
+
 export default function ProductCard({ product, setCart }){
     const [quantity, setQuantity] = useState(1);
 
@@ -39,15 +41,11 @@ export default function ProductCard({ product, setCart }){
     };
     
     return (
-        <div>
-            <div>
-                <img src={product.image} alt={product.title} width="150" />
-            </div>
-            <div>
-                <h2>{product.title}</h2>
-                <p>${product.price}</p>
-            </div>
-            <div>
+        <div className={styles.card}>
+            <img src={product.image} alt={product.title} width="150" className={styles.image}/>
+            <h2>{product.title}</h2>
+            <p>${product.price}</p>
+            <div className={styles.controls}>
                 <button onClick={handleDecrement}>-</button>
                 <input
                     type="number"
@@ -57,9 +55,7 @@ export default function ProductCard({ product, setCart }){
                 />
                 <button onClick={handleIncrement}>+</button>
             </div>
-            <div>
-                <button onClick={handleAddToCart}>Add to Cart</button>
-            </div>
+            <button onClick={handleAddToCart} className={styles.addBtn}>Add to Cart</button>
         </div>
     )
 }

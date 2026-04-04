@@ -1,0 +1,35 @@
+*,body,html {
+    box-sizing: border-box;
+}
+
+body, html{
+    height: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+  --bg: #f8fafc;
+  --card: white;
+  --primary: #2563eb;
+  --text: #111827;
+  --muted: #6b7280;
+}
+
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: aquamarine;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}

@@ -32,7 +32,9 @@ describe('App Integration', () => {
 
     it('navigates to the Shop page when the Shop link is clicked', async () => {
         renderApp();
-        await userEvent.click(screen.getByRole('link', { name: /shop/i }));
+        const nav = screen.getByRole('navigation');
+        const shopLink = within(nav).getByRole('link', { name: /shop/i });
+        await userEvent.click(shopLink);
         expect(await screen.findByText('Red Sneakers')).toBeInTheDocument();
     });
 

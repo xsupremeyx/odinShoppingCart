@@ -1,0 +1,13 @@
+.container {
+  padding: 60px;
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 16px;
+  background: black;
+  color: white;
+  text-decoration: none;
+}

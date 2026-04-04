@@ -1,5 +1,6 @@
 
 import { useOutletContext , Link} from "react-router-dom"
+import styles from './Cart.module.css';
 export default function Cart() {
     const { cart, setCart } = useOutletContext();
 
@@ -30,28 +31,33 @@ export default function Cart() {
 
     if (cart.length === 0) {
         return(
-            <div>
+            <div className={styles.container}>
                 <h1>Cart is empty</h1>
                 <Link to="/shop">Browse the shop</Link>
             </div>
         );
     }
     return (
-        <div>
+        <div className={styles.container}>
             <h1>Cart</h1>
             {
                 cart.map((item) => (
-                <div key={item._id}>
-                    <h2>{item.title}</h2>
-                    <p>Price: ${item.price}</p>
+                <div key={item._id} className={styles.item}>
+                    <img src={item.image} alt={item.title} className={styles.image}/>
                     <div>
-                        <button onClick={() => handleDecrement(item._id)}>-</button>
-                        <span>Quantity: {item.quantity}</span>
-                        <button onClick={() => handleIncrement(item._id)}>+</button>
+                        <h2>{item.title}</h2>
+                        <p>Price: ${item.price}</p>
+                        <div className={styles.controls}>
+                            <button onClick={() => handleDecrement(item._id)}>-</button>
+                            <span>Quantity: {item.quantity}</span>
+                            <button onClick={() => handleIncrement(item._id)}>+</button>
+                        </div>
                     </div>
                 </div>
             ))}
-            <h2>Total: ${totalPrice.toFixed(2)}</h2>
+            <div className={styles.summary}>
+                <h2>Total: ${totalPrice.toFixed(2)}</h2>
+            </div>
         </div>
     )
 }
