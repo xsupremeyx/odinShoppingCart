@@ -1,9 +1,12 @@
 import './styles/App.css'
+import { Outlet } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
 
 function App() {
   return (
     <>
-      <div>Hello</div>
+      <Navbar />
+      <Outlet />
     </>
   )
 }
