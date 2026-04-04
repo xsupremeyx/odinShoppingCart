@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 
 
-export default function Navbar() {
+export default function Navbar({cart}) {
+    const totalItems = cart.reduce(
+        (sum, item) => sum + item.quantity,0
+    );
     return (
         <nav className="navbar">
             <h1>Odin Shopping Cart</h1>
@@ -14,7 +17,7 @@ export default function Navbar() {
                     <Link to="/shop">Shop</Link>
                 </li>
                 <li>
-                    <Link to="/cart">Cart</Link>
+                    <Link to="/cart">Cart ({totalItems})</Link>
                 </li>
             </ul>
         </nav>

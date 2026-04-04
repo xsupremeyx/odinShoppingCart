@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 const API_URL = 'https://fakestoreapiserver.reactbd.org/api/walmartproducts';
 import ProductCard from '../components/ProductCard.jsx';
+import { useOutletContext } from 'react-router-dom';
 
 export default function Shop() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const {cart, setCart} = useOutletContext();
 
     useEffect(() => {
         const controller = new AbortController();
@@ -50,7 +52,7 @@ export default function Shop() {
             <h1>Shop</h1>
             {
                 products.map((product) => (
-                    <ProductCard key={product._id} product={product} />
+                    <ProductCard key={product._id} product={product} setCart={setCart}/>
                 ))
             }
         </div>
