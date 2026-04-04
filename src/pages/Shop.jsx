@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 const API_URL = 'https://fakestoreapiserver.reactbd.org/api/walmartproducts';
+import ProductCard from '../components/ProductCard.jsx';
 
 export default function Shop() {
     const [products, setProducts] = useState([]);
@@ -49,10 +50,7 @@ export default function Shop() {
             <h1>Shop</h1>
             {
                 products.map((product) => (
-                    <div key={product._id}>
-                        <h2>{product.title}</h2>
-                        <p>${product.price}</p>
-                    </div>
+                    <ProductCard key={product._id} product={product} />
                 ))
             }
         </div>
