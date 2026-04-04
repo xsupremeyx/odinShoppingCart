@@ -1,4 +1,3 @@
-/* src/pages/Cart.module.css */
 .container {
   padding: 40px;
   max-width: 860px;
@@ -70,6 +69,13 @@
 
 .itemDetails {
   flex: 1;
+  min-width: 0;
+}
+
+.itemDetails h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .itemPrice {
@@ -82,6 +88,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .controls button {
@@ -128,6 +135,7 @@
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  gap: 16px;
 }
 
 .summary h2 {
@@ -146,12 +154,60 @@
   font-size: 1rem;
   cursor: pointer;
   transition: background 0.15s;
+  white-space: nowrap;
 }
 
 .checkoutBtn:hover {
   background: var(--primary-dark);
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  .item {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .imageWrapper {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    height: 140px;
+  }
+
+  .summary {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .checkoutBtn {
+    width: 100%;
+  }
+
+  .emptyState {
+    padding: 40px 20px;
+  }
+}
+
+/* Modal */
 .modalOverlay {
   position: fixed;
   inset: 0;
@@ -161,6 +217,7 @@
   justify-content: center;
   z-index: 200;
   animation: fadeIn 0.2s ease;
+  padding: 20px;
 }
 
 .modal {
@@ -187,6 +244,16 @@
 .modalText {
   color: var(--muted);
   margin-bottom: 28px;
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 32px 24px;
+  }
+
+  .modal h2 {
+    font-size: 1.3rem;
+  }
 }
 
 @keyframes fadeIn {

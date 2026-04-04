@@ -39,7 +39,6 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text);
-  /* clamp to 2 lines so all cards stay the same height */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -110,4 +109,39 @@
 
 .addBtn:hover {
   background: var(--primary-dark);
+}
+
+/* Mobile — tighter card on single column */
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .imageWrapper {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+  }
+
+  .titleText {
+    flex: 1;
+    text-align: left;
+    min-height: unset;
+  }
+
+  .price {
+    width: 100%;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  .addBtn {
+    width: 100%;
+  }
 }

@@ -1,10 +1,9 @@
-/* src/pages/Home.module.css */
 .container {
   min-height: calc(100vh - 64px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 40px 20px;
   background-image:
     linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)),
     url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&q=80');
@@ -15,11 +14,13 @@
 .hero {
   text-align: center;
   max-width: 500px;
+  width: 100%;
   padding-bottom: 80px;
 }
 
 .hero h1 {
   color: white;
+  font-size: 2rem;
 }
 
 .heroIcon {
@@ -47,4 +48,38 @@
 
 .button:hover {
   background: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-bottom: 40px;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .heroIcon {
+    font-size: 3rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .button {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+  }
 }
