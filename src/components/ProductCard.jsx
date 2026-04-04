@@ -11,21 +11,29 @@ export default function ProductCard({ product, setCart }){
     };
 
     const handleChange = (e) => {
-        const value = Number(e.target.value);
-        if (!isNaN(value) && value >= 1) {
+        const value = e.target.value;
+
+        if(value === ''){
+            setQuantity('');
+            return;
+        }
+        const num = Number(value);
+
+        if (!isNaN(num) && num >= 1) {
             setQuantity(value);
         }
     }
 
     const handleAddToCart = () => {
+        const finalQuantity = quantity === '' ? 1: Number(quantity);
         setCart((prevCart) => {
             const existingItem = prevCart.find(
                 (item) => item._id === product._id
             );
             if (existingItem){
-                return prevCart.map((item) => item._id === product._id ? {...item, quantity: item.quantity + quantity} : item)
+                return prevCart.map((item) => item._id === product._id ? {...item, quantity: item.quantity + finalQuantity} : item)
             };
-            return [...prevCart, {...product,quantity}];
+            return [...prevCart, {...product,quantity: finalQuantity}];
         });
         setQuantity(1);
     };

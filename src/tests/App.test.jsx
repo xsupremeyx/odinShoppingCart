@@ -1,53 +1,108 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, vi, expect } from 'vitest';
-import { MemoryRouter } from 'react-router-dom';
-import App from '../App';
-import router from '../router';
 import { RouterProvider } from 'react-router-dom';
+import router from '../router';
 
-// mock fetch
+// Mock fetch with two products
 global.fetch = vi.fn(() =>
-  Promise.resolve({
-    ok: true,
-    json: () =>
-      Promise.resolve({
-        data: [
-          {
-            _id: 1,
-            title: "Test Product",
-            price: 100,
-            image: "test.jpg",
-          },
-        ],
-      }),
-  })
+    Promise.resolve({
+        ok: true,
+        json: () =>
+            Promise.resolve({
+                data: [
+                    { _id: 1, title: 'Red Sneakers', price: 49.99, image: 'sneakers.jpg' },
+                    { _id: 2, title: 'Blue Jeans', price: 79.99, image: 'jeans.jpg' },
+                ],
+            }),
+    })
 );
 
-describe("App Integration", () => {
+function renderApp() {
+    return render(<RouterProvider router={router} />);
+}
 
-  it("allows user to add item to cart and see it in navbar and cart page", async () => {
-    render(<RouterProvider router={router} />);
+describe('App Integration', () => {
 
-    // browse to shop page
-    const shopLink = screen.getByRole("link", { name: /shop/i });
-    await userEvent.click(shopLink);
+    it('renders the Home page by default', () => {
+        renderApp();
+        // Navbar is always visible
+        expect(screen.getByRole('navigation')).toBeInTheDocument();
+    });
 
-    // wait for product to appear
-    const addButton = await screen.findByText("Add to Cart");
+    it('navigates to the Shop page when the Shop link is clicked', async () => {
+        renderApp();
+        await userEvent.click(screen.getByRole('link', { name: /shop/i }));
+        expect(await screen.findByText('Red Sneakers')).toBeInTheDocument();
+    });
 
-    // click add to cart
-    await userEvent.click(addButton);
+    it('navigates to the Cart page when the Cart link is clicked', async () => {
+        renderApp();
+        await userEvent.click(screen.getByRole('link', { name: /cart/i }));
+        expect(await screen.findByText(/cart is empty/i)).toBeInTheDocument();
+    });
 
-    // navbar should update
-    expect(screen.getByText(/Cart \(1\)/)).toBeInTheDocument();
+    it('shows cart count 0 in navbar before anything is added', () => {
+        renderApp();
+        expect(screen.getByText(/cart \(0\)/i)).toBeInTheDocument();
+    });
 
-    // go to cart page
-    const cartLink = screen.getByRole("link", { name: /cart/i })
-    await userEvent.click(cartLink);
+    it('updates the cart count in the navbar after adding a product', async () => {
+        renderApp();
+        const nav = screen.getByRole('navigation');
+        const shopLink = within(nav).getByRole('link', { name: /shop/i });
 
-    // item should appear in cart
-    expect(await screen.findByText("Test Product")).toBeInTheDocument();
-  });
+        await userEvent.click(shopLink);
+        const addButtons = await screen.findAllByRole('button', { name: /add to cart/i });
+        await userEvent.click(addButtons[0]);
+        expect(screen.getByText(/cart \(1\)/i)).toBeInTheDocument();
+    });
 
+    it('shows added item on the Cart page after adding from Shop', async () => {
+        renderApp();
+
+        // Go to shop
+        await userEvent.click(screen.getByRole('link', { name: /shop/i }));
+        await screen.findByText('Red Sneakers'); // wait for load
+
+        // Add first product
+        const addButtons = screen.getAllByRole('button', { name: /add to cart/i });
+        await userEvent.click(addButtons[0]);
+
+        // Navigate to cart
+        await userEvent.click(screen.getByRole('link', { name: /cart/i }));
+        expect(await screen.findByText('Red Sneakers')).toBeInTheDocument();
+    });
+
+    it('accumulates quantities when the same product is added multiple times', async () => {
+        renderApp();
+        const nav = screen.getByRole('navigation');
+        const shopLink = within(nav).getByRole('link', { name: /shop/i });
+        await userEvent.click(shopLink);
+        await screen.findByText('Red Sneakers');
+
+        const addButtons = screen.getAllByRole('button', { name: /add to cart/i });
+
+        // Add first product twice
+        await userEvent.click(addButtons[0]);
+        await userEvent.click(addButtons[0]);
+
+        // Cart count should be 2, not 1
+        expect(screen.getByText(/cart \(2\)/i)).toBeInTheDocument();
+    });
+
+    it('correctly totals the cart when multiple different products are added', async () => {
+        renderApp();
+        await userEvent.click(screen.getByRole('link', { name: /shop/i }));
+        await screen.findByText('Red Sneakers');
+
+        const addButtons = screen.getAllByRole('button', { name: /add to cart/i });
+        await userEvent.click(addButtons[0]); // Red Sneakers $49.99
+        await userEvent.click(addButtons[1]); // Blue Jeans   $79.99
+
+        await userEvent.click(screen.getByRole('link', { name: /cart/i }));
+
+        // Total: $49.99 + $79.99 = $129.98
+        expect(await screen.findByText(/129\.98/)).toBeInTheDocument();
+    });
 });

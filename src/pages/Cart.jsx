@@ -1,5 +1,5 @@
 
-import { useOutletContext } from "react-router-dom"
+import { useOutletContext , Link} from "react-router-dom"
 export default function Cart() {
     const { cart, setCart } = useOutletContext();
 
@@ -29,7 +29,12 @@ export default function Cart() {
     );
 
     if (cart.length === 0) {
-        return <h1>Cart is empty</h1>
+        return(
+            <div>
+                <h1>Cart is empty</h1>
+                <Link to="/shop">Browse the shop</Link>
+            </div>
+        );
     }
     return (
         <div>
