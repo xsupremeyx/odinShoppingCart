@@ -41,7 +41,7 @@ export default function Cart() {
                     <p>Price: ${item.price}</p>
                     <div>
                         <button onClick={() => handleDecrement(item._id)}>-</button>
-                        <span>{item.quantity}</span>
+                        <span>Quantity: {item.quantity}</span>
                         <button onClick={() => handleIncrement(item._id)}>+</button>
                     </div>
                 </div>
