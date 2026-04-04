@@ -42,9 +42,11 @@ export default function ProductCard({ product, setCart }){
     
     return (
         <div className={styles.card}>
-            <img src={product.image} alt={product.title} width="150" className={styles.image}/>
-            <h2>{product.title}</h2>
-            <p>${product.price}</p>
+            <div className={styles.imageWrapper}>
+                <img src={product.image} alt={product.title} className={styles.image}/>
+            </div>
+            <h2 className={styles.titleText}>{product.title}</h2>
+            <p className={styles.price}>${product.price}</p>
             <div className={styles.controls}>
                 <button onClick={handleDecrement}>-</button>
                 <input

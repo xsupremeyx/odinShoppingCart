@@ -45,12 +45,13 @@ export default function Shop() {
             controller.abort();
         };
     }, []);
-    if (loading) return <h1>Loading...</h1>
-    if (error) return <h1>Error: {error}</h1>
+    if (loading) return <h1 className={styles.container}>Loading...</h1>
+    if (error) return <h1 className={styles.container}>Error: {error}</h1>
 
     return (
         <div className={styles.container}>
             <h1>Shop</h1>
+            <p className={styles.subtitle}>Explore our collection</p>
             <div className={styles.grid}>
                 {
                     products.map((product) => (

@@ -4,33 +4,56 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   align-items: center;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-  transition: transform 0.2s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   height: 100%;
 }
 
 .card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-.image {
-  height: 140px;
-  object-fit: contain;
-}
-
-.card h2 {
-  text-align: center;
-  min-height: 48px;
+.imageWrapper {
+  width: 100%;
+  height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 12px;
 }
 
-.card p {
+.image {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.titleText {
+  text-align: center;
+  font-size: 0.95rem;
   font-weight: 600;
+  color: var(--text);
+  /* clamp to 2 lines so all cards stay the same height */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+  margin: 0;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
   color: var(--primary);
+  margin: 0;
 }
 
 .controls {
@@ -39,34 +62,52 @@
   gap: 8px;
 }
 
-.controls input {
-  width: 50px;
-  text-align: center;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 4px;
+.controls button {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f1f5f9;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.controls button {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  border: none;
-  background: #f1f5f9;
-  cursor: pointer;
+.controls button:hover {
+  background: #e2e8f0;
+}
+
+.controls input {
+  width: 52px;
+  height: 36px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 36px;
 }
 
 .addBtn {
   width: 100%;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 11px;
+  border-radius: 10px;
   border: none;
   background: var(--primary);
   color: white;
   font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition: background 0.15s ease;
+  margin-top: auto;
 }
 
 .addBtn:hover {
-  opacity: 0.8;
+  background: var(--primary-dark);
 }

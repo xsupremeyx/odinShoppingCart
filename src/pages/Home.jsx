@@ -4,12 +4,14 @@ import styles from "./Home.module.css";
 export default function Home() {
   return (
     <div className={styles.container}>
-      <h1>Welcome to Odin Shopping Cart</h1>
-      <p>Browse products and build your cart.</p>
-
-      <Link to="/shop" className={styles.button}>
-        Go to Shop
-      </Link>
+      <div className={styles.hero}>
+        <p className={styles.heroIcon}>🛍️</p>
+        <h1>Welcome to Odin Store</h1>
+        <p className={styles.subtitle}>Discover great products at unbeatable prices.</p>
+        <Link to="/shop" className={styles.button}>
+          Shop Now
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,13 +1,50 @@
+/* src/pages/Home.module.css */
 .container {
-  padding: 60px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)),
+    url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero {
   text-align: center;
+  max-width: 500px;
+  padding-bottom: 80px;
+}
+
+.hero h1 {
+  color: white;
+}
+
+.heroIcon {
+  font-size: 4rem;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  margin-bottom: 32px;
 }
 
 .button {
   display: inline-block;
-  margin-top: 20px;
-  padding: 10px 16px;
-  background: black;
+  padding: 14px 36px;
+  background: var(--primary);
   color: white;
   text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.15s ease;
+}
+
+.button:hover {
+  background: var(--primary-dark);
 }

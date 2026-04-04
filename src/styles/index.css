@@ -8,19 +8,26 @@ body, html{
     margin: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
   --bg: #f8fafc;
   --card: white;
   --primary: #2563eb;
+  --primary-dark: #1d4ed8;
   --text: #111827;
   --muted: #6b7280;
+  --border: #e2e8f0;
 }
 
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
-  background-color: aquamarine;
+  background: linear-gradient(160deg, #f0f4ff 0%, #f8fafc 50%, #eff6ff 100%);
+  background-attachment: fixed;
   color: var(--text);
 }
 

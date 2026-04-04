@@ -8,7 +8,7 @@ export default function Navbar({cart}) {
     );
     return (
         <nav className={styles.navbar}>
-            <h1 className={styles.title}>Odin Shopping Cart</h1>
+            <h1 className={styles.title}>🛍️ Odin Store</h1>
 
             <ul className={styles.links}>
                 <li>
@@ -18,7 +18,7 @@ export default function Navbar({cart}) {
                     <Link to="/shop">Shop</Link>
                 </li>
                 <li>
-                    <Link to="/cart">Cart ({totalItems})</Link>
+                    <Link to="/cart" className={styles.cartLink}>🛒 Cart ({totalItems})</Link>
                 </li>
             </ul>
         </nav>
