@@ -35,5 +35,4 @@ npm run test
 ```
 
 ## Deployment
-
-(you’ll add this after deploying)
+[Live Demo](https://odin-shopping-cart-pied.vercel.app/)
